@@ -1,0 +1,2 @@
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(40px, 5vw, 56px); }
+.title { font-size: clamp(40px, 5vw, 72px); }

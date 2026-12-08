@@ -1,0 +1,58 @@
+:root {
+  --navy: #0b2149;
+  --navy-deep: #071630;
+  --ink: #050c1a;
+  --chalk: #f1f0ec;
+  --gold: #d4a03a;
+  --burgundy: #6b1524;
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --pad: clamp(20px, 6.6vw, 96px);
+  --section-y: clamp(88px, 10vw, 140px);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--chalk);
+  font: 400 16px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, blockquote, figure, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+fieldset { padding: 0; border: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.display { font-family: var(--font-display); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; white-space: pre-line; text-wrap: balance; }
+.lead { font-size: 18px; line-height: 1.55; opacity: 0.75; max-width: 40ch; }
+.light { background: var(--chalk); color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-enter), background-color 0.25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn[data-variant='chalk'] { background: var(--chalk); color: var(--ink); }
+.btn[data-variant='ghost'] { border-color: rgb(241 240 236 / 0.45); }
+.btn[data-variant='ink'] { background: var(--ink); color: var(--chalk); }
+.btn[data-variant='gold'] { background: var(--gold); color: var(--ink); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

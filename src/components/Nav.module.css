@@ -1,0 +1,11 @@
+.nav { position: fixed; z-index: 50; top: 20px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 40px; padding: 8px 8px 8px 28px; border-radius: 999px; background: rgb(5 12 26 / 0.85); backdrop-filter: blur(24px); }
+.logo { font-size: 20px; }
+.links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.links a { opacity: 0.75; transition: opacity 0.2s; }
+.links a:hover { opacity: 1; }
+.cta { padding: 12px 22px; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .nav { gap: 16px; width: calc(100% - 32px); justify-content: space-between; }
+  .links { display: none; }
+}
