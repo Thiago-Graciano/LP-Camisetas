@@ -1,0 +1,25 @@
+.wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; }
+.preview { width: min(420px, 100%); }
+.panel { display: grid; gap: 20px; width: min(100%, 520px); padding: 36px; border-radius: 28px; background: var(--chalk); color: var(--ink); }
+.title { font-size: 26px; font-weight: 700; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 15px; color: rgb(5 12 26 / 0.6); }
+.price strong { font-size: 34px; color: var(--ink); }
+.rule { width: 100%; margin: 0; border: 0; border-top: 1px solid rgb(5 12 26 / 0.12); }
+.row { display: flex; gap: 12px; }
+.field { display: grid; flex: 1; gap: 8px; font-size: 14px; font-weight: 600; }
+.small { flex: 0 0 104px; }
+.box { display: flex; align-items: center; gap: 8px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; }
+.box:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.box input { width: 100%; padding: 14px 0; border: 0; background: none; outline: none; font: 700 18px var(--font-display); letter-spacing: 0.04em; }
+.box small { flex: none; font-size: 12px; font-weight: 500; opacity: 0.5; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices legend { width: 100%; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+.chip { display: grid; place-items: center; min-width: 52px; padding: 10px 18px; border: 1px solid rgb(5 12 26 / 0.25); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; }
+.chip:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--chalk); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.note { font-size: 14px; color: rgb(5 12 26 / 0.6); }
+
+@media (max-width: 520px) {
+  .panel { padding: 24px 20px; }
+}

@@ -1,0 +1,13 @@
+.section { display: grid; grid-template-columns: minmax(0, 460px) 1fr; align-items: center; gap: clamp(40px, 6.6vw, 96px); padding: var(--section-y) var(--pad); }
+.intro { display: grid; gap: 24px; }
+.title { font-size: clamp(48px, 5vw, 72px); }
+.table { width: 100%; overflow: hidden; border-collapse: collapse; border-radius: 20px; outline: 1px solid rgb(5 12 26 / 0.15); text-align: left; }
+.table th, .table td { padding: 18px 24px; }
+.table thead th { background: var(--ink); color: var(--chalk); font-size: 14px; font-weight: 600; }
+.table tbody tr:nth-child(odd) { background: #fff; }
+.table tbody th, .table td { font-size: 18px; font-weight: 700; letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  .section { grid-template-columns: 1fr; }
+  .table th, .table td { padding: 14px 16px; }
+}

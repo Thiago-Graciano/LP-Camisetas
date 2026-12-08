@@ -1,0 +1,57 @@
+.section { position: relative; overflow: hidden; background: var(--navy); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding: 28px var(--pad) 0; }
+.top h2 { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.top p { font-size: 15px; opacity: 0.6; }
+
+/* Sem animação ou no celular: carrossel com scroll-snap. */
+.track { display: flex; gap: 40px; padding: 24px var(--pad) 72px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+.panel { position: relative; flex: none; display: flex; align-items: center; gap: 80px; width: min(1240px, 86vw); scroll-snap-align: start; }
+
+.bigNumber { position: absolute; top: -40px; left: 600px; font-size: 440px; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgb(241 240 236 / 0.12); pointer-events: none; }
+.locker { position: relative; flex: none; display: grid; gap: 8px; width: 520px; padding: 16px; border-radius: 6px; background: var(--chalk); box-shadow: 0 30px 60px rgb(0 0 0 / 0.35); }
+.plate { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 18px; background: var(--navy-deep); font-size: 17px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; }
+.plate i { width: 30px; height: 30px; border: 2px solid var(--gold); border-radius: 50%; }
+.plateGold { background: var(--gold); color: var(--ink); }
+.photoBox { position: relative; height: 600px; overflow: hidden; background: var(--ink); }
+.photoBox img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); will-change: transform; }
+.photoBox img[data-color] { filter: none; }
+.photoBox::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(5 12 26 / 0.85)); }
+.signature { position: absolute; z-index: 1; left: 10%; right: 10%; bottom: 36px; width: 80%; height: 130px; overflow: visible; }
+.signature path { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.shelf { height: 44px; background: #dad8d1; }
+
+.content { position: relative; display: grid; justify-items: start; gap: 20px; max-width: 560px; }
+.counter { font-size: 14px; font-weight: 600; color: var(--gold); }
+.content h3 { font-size: clamp(40px, 4.2vw, 60px); }
+.role { font-size: 19px; font-weight: 500; opacity: 0.75; }
+.story { max-width: 46ch; font-size: 17px; line-height: 1.6; opacity: 0.72; }
+.product { display: flex; align-items: center; gap: 20px; padding: 16px 24px 16px 16px; border: 1px solid rgb(241 240 236 / 0.14); border-radius: 20px; background: rgb(241 240 236 / 0.06); }
+.thumb { position: relative; flex: none; width: 112px; height: 140px; overflow: hidden; border-radius: 12px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb::after { content: ''; position: absolute; inset: 0; background: var(--hue); mix-blend-mode: hue; }
+.product > div { display: grid; justify-items: start; gap: 6px; }
+.productName { font-weight: 600; }
+.product .display { font-size: 22px; font-weight: 700; }
+.product .btn { margin-top: 6px; padding: 14px 22px; font-size: 15px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.progress { position: absolute; left: var(--pad); bottom: 24px; display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.progress .display { font-weight: 700; letter-spacing: 0; }
+.bar { width: 240px; height: 3px; border-radius: 2px; background: rgb(241 240 236 / 0.2); }
+.bar i { display: block; height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.4s var(--ease-enter); }
+
+/* Desktop com animação: a trilha vira uma faixa única movida pelo GSAP. */
+@media (min-width: 900px) {
+  :global(.motion) .section { height: 100svh; }
+  :global(.motion) .track { width: max-content; overflow: visible; scroll-snap-type: none; padding-left: 100px; }
+  :global(.motion) .signature path { stroke-dashoffset: 1; }
+}
+@media (max-width: 899px) {
+  .progress { display: none; }
+}
+@media (max-width: 1100px) {
+  .panel { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .locker { width: min(520px, 100%); }
+  .photoBox { height: min(600px, 100vw); }
+  .bigNumber { display: none; }
+}
