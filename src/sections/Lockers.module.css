@@ -1,0 +1,72 @@
+.section { position: relative; overflow: hidden; background: var(--ink); }
+.top { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding: 28px var(--pad) 0; }
+.top h2 { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.top p { font-size: 15px; opacity: 0.6; }
+
+/* Sem animação: as cenas ficam empilhadas, cada uma com a assinatura pronta. */
+.track { display: grid; }
+.scene { position: relative; display: grid; align-content: end; gap: 32px; min-height: 90svh; padding: 120px var(--pad) 64px; overflow: hidden; }
+.bg { position: absolute; inset: 0; }
+.bg img, .bg video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(0.9); will-change: transform; }
+.bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--navy); mix-blend-mode: multiply; opacity: 0.55; } /* duotone azul */
+.bg::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(5 12 26 / 0.92), rgb(5 12 26 / 0.25) 42%, rgb(5 12 26 / 0.25) 58%, rgb(5 12 26 / 0.92)), linear-gradient(transparent 55%, rgb(5 12 26 / 0.9)); }
+.yours .bg img { filter: none; }
+.bigNumber { position: absolute; z-index: 1; top: 50%; left: 50%; font-size: min(70svh, 60vw); line-height: 1; color: transparent; -webkit-text-stroke: 2px rgb(241 240 236 / 0.14); translate: -50% -55%; pointer-events: none; }
+
+.info { position: relative; z-index: 2; display: grid; justify-items: start; gap: 14px; max-width: 400px; }
+.counter { font-size: 14px; font-weight: 600; color: var(--gold); }
+.info h3 { font-size: clamp(36px, 3.8vw, 56px); }
+.role { font-size: 18px; font-weight: 500; opacity: 0.8; }
+.story { font-size: 16px; line-height: 1.6; opacity: 0.75; }
+.inlineSignature { width: 260px; overflow: visible; }
+.inlineSignature path, .autograph path { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.inlineSignature circle, .autograph circle { fill: #ffe3a3; filter: drop-shadow(0 0 3px var(--gold)); }
+
+.buy { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.productName { font-weight: 600; opacity: 0.85; }
+.productPrice { font-size: 26px; font-weight: 700; }
+
+.stage { display: none; }
+.progress { display: none; }
+
+/* Com animação: seção fixada, cenas lado a lado e um palco fixo com a camisa 3D no centro. */
+:global(.motion) .section { height: 100svh; }
+:global(.motion) .top { position: absolute; inset: 0 0 auto; padding-top: 92px; flex-direction: column; gap: 4px; } /* abaixo do menu */
+:global(.motion) .track { display: flex; width: max-content; height: 100%; }
+:global(.motion) .scene { flex: none; display: block; width: 100vw; height: 100%; min-height: 0; padding: 0; }
+:global(.motion) .info { position: absolute; left: var(--pad); bottom: 96px; }
+:global(.motion) .buy { position: absolute; right: var(--pad); bottom: 96px; display: grid; justify-items: end; text-align: right; }
+:global(.motion) .inlineSignature { display: none; }
+:global(.motion) .stage { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; pointer-events: none; }
+:global(.motion) .progress { position: absolute; z-index: 3; left: 50%; bottom: 32px; display: flex; align-items: center; gap: 16px; font-size: 14px; translate: -50% 0; }
+
+.jersey { width: min(56svh, 38vw); translate: 0 -6svh; }
+/* Faixa com blur embaixo da camisa: a assinatura fica legível sobre qualquer estampa. */
+.band { position: absolute; left: 50%; bottom: 14svh; display: grid; width: min(400px, 34vw); padding: 12px 28px; border: 1px solid rgb(241 240 236 / 0.16); border-radius: 22px; background: rgb(7 22 48 / 0.35); backdrop-filter: blur(16px) saturate(1.2); translate: -50% 0; transition: opacity 0.4s; }
+.band[data-empty='true'] { opacity: 0; }
+.autograph { grid-area: 1 / 1; }
+.autograph svg { display: block; width: 100%; overflow: visible; }
+
+.progress .display { font-weight: 700; letter-spacing: 0; }
+.bar { width: 200px; height: 3px; border-radius: 2px; background: rgb(241 240 236 / 0.2); }
+.bar i { display: block; height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.4s var(--ease-enter); }
+
+@media (max-width: 899px) {
+  /* Celular: título da seção só para leitor de tela (a camisa ocupa o topo) e textos no fluxo, embaixo. */
+  :global(.motion) .top { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  :global(.motion) .scene { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 var(--pad) 72px; }
+  :global(.motion) .info, :global(.motion) .buy { position: relative; inset: auto; }
+  :global(.motion) .info { gap: 8px; max-width: none; }
+  :global(.motion) .info h3 { font-size: 32px; }
+  :global(.motion) .role { font-size: 15px; }
+  :global(.motion) .story { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  :global(.motion) .buy { display: flex; justify-items: start; text-align: left; }
+  :global(.motion) .productName { display: none; }
+  :global(.motion) .productPrice { font-size: 20px; }
+  :global(.motion) .buy .btn { padding: 12px 18px; font-size: 14px; }
+  :global(.motion) .stage { place-items: start center; padding-top: 8svh; }
+  .jersey { width: min(66vw, 38svh); translate: none; }
+  .band { bottom: auto; top: calc(8svh + min(66vw, 38svh) * 0.95); width: min(290px, 74vw); padding: 8px 20px; }
+  .bar { width: 120px; }
+  :global(.motion) .progress { bottom: 24px; left: auto; right: var(--pad); translate: none; }
+}

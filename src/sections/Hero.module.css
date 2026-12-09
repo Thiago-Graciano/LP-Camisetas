@@ -1,0 +1,32 @@
+.hero { position: relative; background: var(--navy); }
+.stage { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
+.glow { position: absolute; top: 50%; left: 50%; width: min(760px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(64 112 200 / 0.45), transparent); translate: -50% -42%; pointer-events: none; }
+
+.words { position: absolute; inset: 112px 0 auto; display: grid; justify-items: center; margin: 0; pointer-events: none; }
+.words span { position: relative; font-size: clamp(64px, 14.6vw, 210px); line-height: 0.9; letter-spacing: -0.03em; white-space: nowrap; will-change: transform; }
+
+.card { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(440px, 70vw); translate: -50% -40%; rotate: -5deg; }
+.jersey { width: 100%; }
+.tag { position: absolute; top: 4%; right: -16%; padding: 12px 18px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; rotate: 10deg; }
+
+.intro { position: absolute; z-index: 3; left: var(--pad); bottom: 72px; display: grid; gap: 24px; max-width: 380px; }
+.lead { font-size: 18px; font-weight: 500; line-height: 1.5; opacity: 0.9; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hint { position: absolute; z-index: 3; right: var(--pad); bottom: 72px; display: grid; gap: 6px; font-size: 15px; text-align: right; opacity: 0.8; }
+.hint strong { color: var(--gold); }
+
+.panel { padding: var(--section-y) var(--pad); background: var(--navy); }
+
+/* Desktop com animação: o personalizador vive dentro do palco fixado, à direita da camisa. */
+@media (min-width: 900px) {
+  :global(.motion) .hero { height: 100svh; overflow: hidden; }
+  /* Centralizado abaixo do menu; em telas baixas (notebook 768 px) o painel rola por dentro. */
+  :global(.motion) .panel { position: absolute; z-index: 4; top: calc(50% + 36px); right: var(--pad); max-height: calc(100svh - 124px); padding: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 28px; background: none; translate: 0 -50%; scrollbar-width: thin; }
+}
+
+@media (max-width: 899px) {
+  .card { top: 46%; width: min(74vw, 44svh); translate: -50% -50%; }
+  .intro { right: var(--pad); bottom: 32px; }
+  .hint, .tag { display: none; }
+  .words { top: 104px; }
+}

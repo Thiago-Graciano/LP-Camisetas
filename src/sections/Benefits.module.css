@@ -1,0 +1,5 @@
+.strip { overflow: hidden; padding: 26px 0; background: var(--ink); }
+.track { display: flex; width: max-content; align-items: center; animation: run 32s linear infinite; }
+.track li { padding-right: 36px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.track .star { color: var(--gold); }
+@keyframes run { to { translate: -50% 0; } }
