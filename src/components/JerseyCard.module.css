@@ -1,0 +1,5 @@
+.card { position: relative; aspect-ratio: 752 / 848; perspective: 1600px; }
+.layer { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.38)); opacity: 0; transition: opacity 0.5s; }
+.face[data-ready='true'] { opacity: 1; }
+.back { transform: rotateY(180deg); }
