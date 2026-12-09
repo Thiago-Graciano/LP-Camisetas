@@ -22,6 +22,15 @@ React 19 + TypeScript + Vite 8, GSAP 3 (ScrollTrigger, CustomEase, `@gsap/react`
 - `src/lib/motion.ts`: registra os plugins do GSAP e as curvas `zoom` (0.7,0,0.2,1) e `enter` (0.16,1,0.3,1). Importe `gsap`, `useGSAP` e `MEDIA` daqui, nunca direto de `gsap`.
 - `src/lib/useSmoothScroll.ts`: Lenis ligado ao ticker do GSAP. `src/lib/whatsapp.ts`: link do WhatsApp com mensagem pronta (é o "back-end" das LPs).
 - Cores, fontes e espaçamentos são variáveis CSS no topo de `src/styles/global.css`.
+- Camisa (decisões em `docs/plano-personalizador-e-vestiario.md`):
+  - É a foto real recolorida. Uma versão em three.js foi testada e recusada pelo cliente; não volte para 3D.
+  - `src/lib/jersey/design.ts` é puro e testado em `tests/design.test.ts`.
+  - `paint.ts` faz `cor × sombra` pixel a pixel a partir dos mapas.
+  - `components/JerseyCard` gira com `[data-flip]` (scroll) e `[data-turn]` (pedidos, via `turn.ts`).
+- O pedido (`Order` = design + tamanho) mora no `App`. O personalizador edita esse pedido, e o último armário mostra a camisa da pessoa.
+- Gerados por script, não edite à mão:
+  - `src/assets/images/camisa-*-mapa.webp` vêm de `tools/preparar_camisa.py`.
+  - `src/signatures.ts` vem de `tools/gerar_assinaturas.py`.
 
 ## Regras de animação (não quebrar)
 
@@ -34,7 +43,8 @@ React 19 + TypeScript + Vite 8, GSAP 3 (ScrollTrigger, CustomEase, `@gsap/react`
 
 - Trocar `brand.whatsapp` em `src/content.ts` pelo número real (hoje é `5500000000000`).
 - Lendas, fotos e assinaturas são fictícias. Usar ídolos reais exige licença de direito de imagem (atleta, família ou clube).
-- O preview do personalizador escreve o nome sobre `camisa-costas-lisa.webp`. Se trocar a foto da camisa, reajuste `top` de `.name` e `.number` em `src/components/Jersey.module.css`.
+- `legends[].video` está vazio: quando o cliente mandar os vídeos das lendas, é só preencher (até lá aparece a foto).
+- As estampas aros, faixa e meio a meio são planas sobre a foto (só a listrada é a da foto). Se o cliente quiser mais realismo, fotografar a camisa lisa ajuda.
 
 ## Skills recomendadas no Claude Code
 

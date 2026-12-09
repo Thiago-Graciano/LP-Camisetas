@@ -2,7 +2,9 @@
 
 Landing page conceitual de portfólio, desenhada no Figma e feita em React + TypeScript + Vite, com animações de scroll em GSAP.
 
-A camisa gira em 3D (rotateY) e mostra as costas com o nome que a pessoa digita no personalizador. O vestiário é uma seção com scroll lateral, e a assinatura de cada lenda se desenha quando o armário chega.
+A camisa é a foto real, recolorida no navegador. Ela gira com o scroll e muda na hora conforme a pessoa escolhe estampa, cores, nome e número no personalizador. No vestiário, a camisa fica no centro enquanto o fundo de cada lenda passa de lado. Entre uma lenda e outra ela gira e troca de kit, e a assinatura se escreve traço a traço embaixo dela.
+
+O planejamento dessa estrutura está em `docs/plano-personalizador-e-vestiario.md`.
 
 ## Rodar
 
@@ -21,6 +23,13 @@ npm test
 - **Cores e fontes:** variáveis no topo de `src/styles/global.css`.
 - **Seções:** `src/sections/`, uma por arquivo, cada uma com seu CSS Module ao lado.
 - **Animações:** ficam dentro do `useGSAP` de cada seção. As curvas de easing e o registro dos plugins estão em `src/lib/motion.ts`.
+- **Camisa:**
+  - `src/lib/jersey/` tem tudo dela: `design.ts` (estampas, cores, regras do nome), `paint.ts` (pinta a foto com a estampa escolhida) e `turn.ts` (vira frente/costas).
+  - Os componentes são `src/components/JerseyCard.tsx` e `JerseyPhoto.tsx`.
+  - Os kits das lendas ficam em `legends[].kit`, em `src/content.ts`.
+- **Foto da camisa:** `camisa-frente-mapa.webp` e `camisa-costas-mapa.webp` saem das fotos `camisa-frente.webp` e `camisa-costas-lisa.webp` por `python3 tools/preparar_camisa.py` (precisa de `pip install pillow numpy scipy matplotlib`). Para trocar as fotos, rode de novo e ajuste os polígonos de acabamento no script, se precisar.
+- **Assinaturas das lendas:** `src/signatures.ts` é gerado por `tools/gerar_assinaturas.py` (precisa de `pip install Hershey-Fonts`). Para trocar ou adicionar uma lenda, mude `NOMES` no script e rode de novo.
+- **Vídeo das lendas:** preencha `video` em `legends` (MP4 curto, sem som). Vazio, aparece a foto.
 
 ## Publicar na Cloudflare Pages
 
