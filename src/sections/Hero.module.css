@@ -2,11 +2,8 @@
 .stage { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
 .glow { position: absolute; top: 50%; left: 50%; width: min(760px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(64 112 200 / 0.45), transparent); translate: -50% -42%; pointer-events: none; }
 
-/* As duas palavras ficam no mesmo nível da camisa (o h1 não cria camada própria): uma atrás, outra na frente. */
 .words { position: absolute; inset: 112px 0 auto; display: grid; justify-items: center; margin: 0; pointer-events: none; }
 .words span { position: relative; font-size: clamp(64px, 14.6vw, 210px); line-height: 0.9; letter-spacing: -0.03em; white-space: nowrap; will-change: transform; }
-.back { z-index: 0; }
-.front { z-index: 2; color: transparent; -webkit-text-stroke: max(1.5px, 0.12vw) var(--chalk); }
 
 .card { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(440px, 70vw); translate: -50% -40%; rotate: -5deg; }
 .jersey { width: 100%; }
